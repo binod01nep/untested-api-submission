@@ -14,6 +14,9 @@ const validateCreateTask = (body) => {
   if (body.dueDate && isNaN(Date.parse(body.dueDate))) {
     return 'dueDate must be a valid ISO date string';
   }
+  if (body.description !== undefined && typeof body.description !== 'string') {
+    return 'description must be a string';
+  }
   return null;
 };
 
@@ -29,6 +32,9 @@ const validateUpdateTask = (body) => {
   }
   if (body.dueDate && isNaN(Date.parse(body.dueDate))) {
     return 'dueDate must be a valid ISO date string';
+  }
+  if (body.description !== undefined && typeof body.description !== 'string') {
+    return 'description must be a string';
   }
   return null;
 };
